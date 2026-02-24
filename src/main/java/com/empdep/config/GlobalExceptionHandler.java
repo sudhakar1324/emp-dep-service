@@ -20,13 +20,6 @@ import java.util.Map;
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
-    // override handleException to remove parent @ExceptionHandler annotation mapping
-    // this ensures our custom handlers and generic handler work without ambiguity.
-    @Override
-    protected ResponseEntity<Object> handleException(Exception ex, WebRequest request) {
-        return super.handleException(ex, request);
-    }
-
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex) {
         Map<String, String> errors = new HashMap<>();
