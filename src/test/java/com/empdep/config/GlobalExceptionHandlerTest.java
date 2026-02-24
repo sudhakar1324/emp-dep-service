@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.validation.BeanPropertyBindingResult;
 import org.springframework.validation.FieldError;
@@ -36,7 +37,7 @@ class GlobalExceptionHandlerTest {
         BeanPropertyBindingResult bindingResult = new BeanPropertyBindingResult(target, "obj");
         bindingResult.addError(new FieldError("obj", "field", "bad"));
         MethodArgumentNotValidException ex = new MethodArgumentNotValidException(null, bindingResult);
-        ResponseEntity<Object> resp = handler.handleMethodArgumentNotValid(ex, new HttpHeaders(), HttpStatus.BAD_REQUEST, null);
+        ResponseEntity<Object> resp = handler.handleMethodArgumentNotValid(ex);
         assertEquals(HttpStatus.BAD_REQUEST, resp.getStatusCode());
         Map<?,?> body = (Map<?,?>)resp.getBody();
         assertTrue(body.containsKey("field"));
